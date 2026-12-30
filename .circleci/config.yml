@@ -138,7 +138,7 @@ jobs:
             mkdir -p "$RUNNER_TEMP/bundle"
             tar -xzf "$RUNNER_TEMP/kernel-bundle.tar.gz" -C "$RUNNER_TEMP/bundle"
             sudo mkdir -p "$RUNNER_TEMP/osroot"
-            sudo tar -xzpf "$RUNNER_TEMP/osroot-template.tar.gz" -C "$RUNNER_TEMP/osroot"
+            sudo tar --no-xattrs --no-same-owner -xzf "$RUNNER_TEMP/osroot-template.tar.gz" -C "$RUNNER_TEMP/osroot"
             test -s "$RUNNER_TEMP/osroot/sbin/launchd"
             test -s "$RUNNER_TEMP/osroot/usr/share/firmlinks"
             sudo chmod 644 "$RUNNER_TEMP/osroot/usr/share/firmlinks"
