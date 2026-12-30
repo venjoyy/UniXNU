@@ -64,7 +64,7 @@ jobs:
               echo "export PATH=\"$PYBIN:$PATH\"" >> "$BASH_ENV"
             fi
             brew update
-            for pkg in llvm lld mtools dtc cmake ninja pkgconf bison zstd openssl@3 unifdef; do
+            for pkg in llvm lld mtools dtc cmake ninja pkgconf bison zstd openssl@3 unifdef glslang shaderc spirv-tools; do
               if brew list --versions "$pkg" >/dev/null 2>&1; then
                 echo "already installed: $pkg"
               else
@@ -72,8 +72,9 @@ jobs:
               fi
             done
             {
-              echo "export PATH=\"$(brew --prefix unifdef)/bin:$(brew --prefix bison)/bin:$(brew --prefix llvm)/bin:\$HOME/.cargo/bin:\$PATH\""
+              echo "export PATH=\"$(brew --prefix unifdef)/bin:$(brew --prefix bison)/bin:\$HOME/.cargo/bin:\$PATH\""
             } >> "$BASH_ENV"
+            which glslangValidator && glslangValidator --version | head -n 2
 
       - run:
           name: Install the Rust toolchain for NativeMetal (rust-src for -Z build-std)
