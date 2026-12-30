@@ -1,0 +1,11 @@
+name: macos-retry-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - run: uname -m && sw_vers
