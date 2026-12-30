@@ -535,6 +535,11 @@
     "title_zh": "m2381"
   },
   {
+    "name": "models/m2468",
+    "title": "m2468",
+    "title_zh": "m2468"
+  },
+  {
     "name": "models/m2582",
     "title": "m2582",
     "title_zh": "m2582"
@@ -988,6 +993,11 @@
     "name": "models/tb376fc",
     "title": "tb376fc",
     "title_zh": "tb376fc"
+  },
+  {
+    "name": "models/tb520fu",
+    "title": "tb520fu",
+    "title_zh": "tb520fu"
   },
   {
     "name": "models/tb710fu",

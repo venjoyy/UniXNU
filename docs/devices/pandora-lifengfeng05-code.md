@@ -6,7 +6,7 @@
 
 Xiaomi 17 Pro \(pandora, SM8850\) runs iOS 27.3 build 24C69 through the UniXNU tooling in this repository. Configuration exists; firmware, storage, display, input, GPU and network work is still planned, and each area records what it needs next.
 
-Source record: [porting.toml](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/porting.toml), `fab40ddbf27e34f23f67157abdbc02d0716a3bf8`.
+Source record: [porting.toml](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/porting.toml), `f13780dbc686ac3165ff1f97e0fe908ced69d4a0`.
 
 This page is generated from the device record.
 
@@ -75,10 +75,10 @@ Components: `ArmDTPlatform`, `ArmCpu`, `XnuPrelink`, `DarwinBoot`, `RamBlock`, `
 
 ### Evidence {#configuration-evidence}
 
-- `source`: [Board identity, components, archives and payload inputs for pandora.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
-- `source`: [SM8850 SoC manifest with the reviewed source revision.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/soc/soc.toml)
-- `source`: [OS profile for Apple build 24C69 on arm64e.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/os-profiles/ios-27.3-24C69/profile.toml)
-- `source`: [Kernel workflow that runs the documented unixnu sequence on macos-26.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/.github/workflows/kernel.yml)
+- `source`: [Board identity, components, archives and payload inputs for pandora.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [SM8850 SoC manifest with the reviewed source revision.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/soc/soc.toml)
+- `source`: [OS profile for Apple build 24C69 on arm64e.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/os-profiles/ios-27.3-24C69/profile.toml)
+- `source`: [Kernel workflow that runs the documented unixnu sequence on macos-26.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/.github/workflows/kernel.yml)
 
 ## Firmware and boot {#firmware}
 
@@ -118,7 +118,7 @@ Components: `DarwinBoot`.
 
 ### Evidence {#firmware-evidence}
 
-- `source`: [Firmware section with the pandora DSC and FD paths plus the placeholder preflight.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
+- `source`: [Firmware section with the pandora DSC and FD paths plus the placeholder preflight.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
 
 ## CPU and interrupts {#cpu}
 
@@ -157,7 +157,7 @@ Components: `ArmCpu`.
 
 ### Evidence {#cpu-evidence}
 
-- `source`: [CPU nodes, affinity values and cluster types.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/dts/pandora.dts)
+- `source`: [CPU nodes, affinity values and cluster types.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/dts/pandora.dts)
 
 ## Memory and DMA {#memory}
 
@@ -195,7 +195,7 @@ Components: `DarwinBoot`.
 
 ### Evidence {#memory-evidence}
 
-- `source`: [Placeholder ADT memory window for the boot bring-up.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
+- `source`: [Placeholder ADT memory window for the boot bring-up.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
 
 ## Storage and root {#storage}
 
@@ -234,7 +234,7 @@ Components: `RamBlock`, `VerifiedRoot`.
 
 ### Evidence {#storage-evidence}
 
-- `source`: [Disabled UFS controller and PHY nodes with placeholder addresses.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/dts/pandora.dts)
+- `source`: [Disabled UFS controller and PHY nodes with placeholder addresses.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/dts/pandora.dts)
 
 ## Display {#display}
 
@@ -273,7 +273,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#display-evidence}
 
-- `source`: [Splash region node applied to the boot image device tree.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
+- `source`: [Splash region node applied to the boot image device tree.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
 
 ## Input {#input}
 
@@ -309,7 +309,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#input-evidence}
 
-- `source`: [Button declaration with the three pandora keys.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/dts/pandora.dts)
+- `source`: [Button declaration with the three pandora keys.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/dts/pandora.dts)
 
 ## GPU {#gpu}
 
@@ -345,7 +345,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#gpu-evidence}
 
-- `source`: [GPU switch disabled for the SM8850 board.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/configs/pandora_ipados27_defconfig)
+- `source`: [GPU switch disabled for the SM8850 board.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/configs/pandora_ipados27_defconfig)
 
 ## Network {#network}
 
@@ -381,7 +381,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#network-evidence}
 
-- `source`: [Component list without network drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
+- `source`: [Component list without network drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
 
 ## Audio {#audio}
 
@@ -417,7 +417,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#audio-evidence}
 
-- `source`: [Component list without audio drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
+- `source`: [Component list without audio drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
 
 ## Power {#power}
 
@@ -453,7 +453,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#power-evidence}
 
-- `source`: [Payload arguments used for the first test session.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/board.toml)
+- `source`: [Payload arguments used for the first test session.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
 
 ## Image assembly {#packaging}
 
@@ -484,7 +484,9 @@ Components: `XnuPrelink`.
 - The firmware builds: run 52640288717 produced Build/pandoraPkg/DEBUG\_CLANGPDB/FV/SILICIUM\_UEFI.fd, 3145728 bytes, sha256 9df53ad9f9ecc549f67b0ca3e2d108cc73ac21e4bceea4ea9a218cb926bc2370, with FVMAIN at 99% and FVMAIN\_COMPACT at 32%.
 - The package is built from source modules only. The reference board's include lists named 197 lines of its signed Qualcomm binaries under Binaries/infiniti, which are neither present nor ours to ship, so they were removed.
 - Homebrew has no llvm bottle for the x64 macOS 26 image and compiles it for over an hour; LLVM-19.1.7-macOS-X64.tar.xz from the LLVM release page brings clang, ld.lld and llvm-objcopy in about four minutes.
-- The payload refuses to invent the platform seed: with adt.unique\_chip\_id = required it stops unless --unique-chip-id HEX is passed, because the seed is deliberately kept out of every repository. The workflow takes it as an input.
+- The payload refuses to invent the platform seed: with adt.unique\_chip\_id = required it stops unless --unique-chip-id HEX is passed, because the seed is deliberately kept out of every repository. The workflow takes it as an input; the bring-up value is the public 00000001 that the reference port's package.sh also defaults to.
+- A first-install seed needs more than a flag: runtime.prepare only creates one as root \(or with passwordless sudo\), from a data\_seed\_tool, the OS disk image pulled out of the 13 GiB IPSW, and a 215 GiB sparse seed, and it refuses --init-data unless the same invocation builds the kernel. \[payload.runtime\] enabled = false therefore ships for the first image, which is the same state the annibale bring-up records.
+- The payload compiles dts/pandora.dts into device-tree/hardware.dtb under the work directory, not into the build/pandora/pandora.dtb that \[bootimg\] dtb names, so the boot image step passes --dtb explicitly.
 - The payload carries kernel.macho and reads it from the same workspace, so the firmware job builds the kernel itself; it does not inherit the kernel job's output.
 
 ### Completion criteria {#packaging-completion}
@@ -495,16 +497,25 @@ Components: `XnuPrelink`.
 
 - Two firmware values were inherited from the SM8850 reference and are now measured: the frame buffer is 1220x2656 \(wm size on the device, density 520\), and the ADT chip id is 0x294 from sys/devices/soc0/soc\_id 660. PcdCPUCoresStackBase \(0xC6E0D000\) is still the reference value.
 - The device reports MemTotal 15446996 kB, a 16 GB unit, while dts/pandora.dts still carries a 0x80000000 placeholder window and payload.adt.owned\_memory\_size is 0x130000000. The window needs measuring from the UEFI memory map before it is widened.
-- No boot image is produced yet.
+- The whole chain builds: run 52682737986 passed firmware, kernel and payload, and pack the boot image, producing boot/boot.img of 29687808 bytes, sha256 45d78cf9a7bc13f7f53a2c26a6b7116c682d813e2db4d667ddf08a2515512862, with the ANDROID\! magic and header version 4 \(kernel 29677215 bytes, empty ramdisk\). The firmware volume of that run is SILICIUM\_UEFI.fd, 3145728 bytes, sha256 19a097999860304334c48844c9ddc012011bf6b6d2da48b3d83ce752f3419008.
+- The image boots on hardware. fastboot boot accepted it \(28992 KB sent, Booting OKAY\) and the phone showed the UEFI console: BootShim and the volume started, SEC ran its constructors, the HOB list carried the FW handoff, DxeCore loaded at 0x000C202000 and drivers came up through DtPlatformDxe, GraphicsConsoleDxe and DiskIoDxe. The frame buffer, PcdCPUCoresStackBase and the DRAM window therefore work well enough to reach BDS.
+- The first hardware stop is an ASSERT, not a crash: SaveRamManagerDxe reported Failed to Locate RAM Partition Protocol and RamManagerDxe asserted in AutoGen.c\(359\), which halts a DEBUG build. The protocol came from the signed Qualcomm binaries this package does not ship, so RamManagerDxe is out of the firmware volume for now.
+- With RamManagerDxe out, the second hardware boot reached BDS: the phone drew the Project Silicium splash and logged the boot attempt. BDS then stopped with Unable to locate any 964E5B22-6459-11D2-8E39-00A0C969723B handles \(the Simple File System protocol\) and USB boot desired, but no USB devices found: the volume carried no boot option because the UniXNU application, UniXNUDxe, UniXNURamDiskDxe and DarwinBoot were never placed in it.
+- The reference board splits those four: the application and UniXNUDxe in its FDF, RamDiskDxe and DarwinBoot in its DXE include, and all four in its DSC components. pandoraPkg now does the same, and the build log of run 52697282172 shows all four compiling, together with the UniXNULib and FdtLib library instances the DSC had to declare.
+- FVMAIN is at 99% of its container after the boot chain went in \(5444192 of 5447680 bytes used, 3488 free\), so the next module needs a bigger volume rather than another INF line.
+- The third hardware boot showed the UniXNU menu itself: logo, the four actions, and drivers 0 loaded / 0 failed, kits 0, acpi 0, with no entry found in red. The application runs, so BDS and the boot chain work, but the payload volume was never mounted and the built-in configuration has no boot entries.
+- The payload handoff is a fixed-address mailbox: BootShim.S stores magic UNXNRDK1, the payload pointer and its length into 0xA70FF000, described there as inside FD Reserved, and UniXNURamDiskDxe reads the same address. That only holds when the volume sits at 0xA7100000, which the reference port uses; pandora inherited 0xC6900000 from the SM8850 package, so the mailbox landed in unrelated memory. \[uefi\_fd\] base is 0xA7100000 now and the UEFI stack follows at 0xA760D000.
+- The payload does carry its own configuration: payload.py writes EFI/UniXNU/unixnu.toml with an xnu entry pointing at Payloads/kernel.macho, so a mounted volume gives the menu its entries without further files.
+- No kernel log yet: the run stopped at the menu before DarwinBoot handed off to XNU. The area stays planned until a boot reaches XNU.
 - GitHub disabled Actions for the repository, so no workflow can be dispatched until it is re-enabled in the repository settings.
 
 ### Next action {#packaging-next_action}
 
-- Re-enable Actions for the repository, then run the firmware job with unique\_chip\_id to produce boot.img.
+- Run fastboot boot on the produced image and record the first kernel log.
 
 ### Evidence {#packaging-evidence}
 
-- `source`: [Kernel workflow with artifact upload of the kernel and every step log.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/.github/workflows/kernel.yml)
+- `source`: [Kernel workflow with artifact upload of the kernel and every step log.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/.github/workflows/kernel.yml)
 
 ## Diagnostics {#diagnostics}
 
@@ -540,6 +551,6 @@ Components: `XnuPrelink`.
 
 ### Evidence {#diagnostics-evidence}
 
-- `source`: [Job summary and log artifact for each run.](https://github.com/lifengfeng05-code/UniXNU/blob/fab40ddbf27e34f23f67157abdbc02d0716a3bf8/.github/workflows/kernel.yml)
+- `source`: [Job summary and log artifact for each run.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/.github/workflows/kernel.yml)
 
 </div>
