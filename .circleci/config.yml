@@ -6,7 +6,6 @@ jobs:
       xcode: "26.6"
     resource_class: m4pro.medium
     working_directory: ~/project
-    no_output_timeout: 30m
     environment:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
@@ -21,6 +20,7 @@ jobs:
       - checkout
       - run:
           name: Checkout submodules and sibling repositories
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             mkdir -p "$RUNNER_TEMP"
@@ -45,6 +45,7 @@ jobs:
 
       - run:
           name: Install host tools and Python 3.13
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             export PATH="/opt/homebrew/bin:$PATH"
@@ -64,6 +65,7 @@ jobs:
 
       - run:
           name: Install the Rust toolchain for NativeMetal (rust-src for -Z build-std)
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             export PATH="/opt/homebrew/bin:$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH"
@@ -81,6 +83,7 @@ jobs:
 
       - run:
           name: Place the SM8550 platform kit
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             git init -q "$RUNNER_TEMP/sm8550"
@@ -94,6 +97,7 @@ jobs:
 
       - run:
           name: Report toolchain and disk
+          no_output_timeout: 30m
           command: |
             sw_vers
             uname -m
@@ -106,6 +110,7 @@ jobs:
 
       - run:
           name: Fetch the WSL kernel bundle and the system volume template
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             mkdir -p "$RUNNER_TEMP"
@@ -125,6 +130,7 @@ jobs:
 
       - run:
           name: Restore the WSL kernel output and configure the work tree
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             cp ci/iceland.local.toml unixnu.local.toml
@@ -139,6 +145,7 @@ jobs:
 
       - run:
           name: Create the 128 GiB Data seed (APFS, skip-setup, lab account)
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             PYTHON="$(command -v python3)"
@@ -156,6 +163,7 @@ jobs:
 
       - run:
           name: Build the payload (GPU addon, owner trust bundle, payload FAT volume)
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             export UNIXNU_OS_ROOT="$RUNNER_TEMP/osroot"
@@ -180,6 +188,7 @@ jobs:
 
       - run:
           name: Pack the boot image
+          no_output_timeout: 30m
           command: |
             set -euo pipefail
             ./unixnu bootimg --fd "$RUNNER_TEMP/bundle/SILICIUM_UEFI.fd" --dtb "$UNIXNU_DTB"
@@ -196,6 +205,7 @@ jobs:
 
       - run:
           name: Collect build logs
+          no_output_timeout: 30m
           when: always
           command: |
             mkdir -p "$RUNNER_TEMP/public-logs"
