@@ -1,0 +1,210 @@
+version: 2.1
+
+jobs:
+  payload:
+    macos:
+      xcode: "26.6"
+    resource_class: m4pro.medium
+    working_directory: ~/project
+    no_output_timeout: 30m
+    environment:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      UNIXNU_DEVICE: /Users/circleci/project/device
+      UNIXNU_UEFI: /Users/circleci/project/uefi-iceland
+      UNIXNU_DTB: /Users/circleci/project/uefi-iceland/Platforms/OnePlus/icelandPkg/FdtBlob/kaanapali-oneplus-iceland.dtb
+      WORK: out/iceland/macos-27.3-26C5035r/iceland_macos
+      RUNNER_TEMP: /Users/circleci/tmp
+    steps:
+      - checkout
+      - run:
+          name: Checkout submodules and sibling repositories
+          command: |
+            set -euo pipefail
+            mkdir -p "$RUNNER_TEMP"
+            if [ -f .gitmodules ]; then
+              git submodule update --init --recursive
+            fi
+            git clone https://github.com/venjoyy/UniXNU-iceland.git device
+            git -C device checkout iceland-wsl-payload
+            git clone https://github.com/venjoyy/UniXNU-sm8850-common-ci.git UniXNU-sm8850-common
+            git -C UniXNU-sm8850-common checkout iceland-wsl-payload
+            git clone --depth 1 --branch iceland https://github.com/UniXNU/uefi-iceland.git uefi-iceland
+
+      - restore_cache:
+          keys:
+            - iceland-mesa-v1
+          paths:
+            - build/mesa-tu-macos27
+            - build/mesa-compiler-host
+            - .cache/mesa-work
+            - .cache/mesa-venv
+            - .cache/mesa-tools
+
+      - run:
+          name: Install host tools and Python 3.13
+          command: |
+            set -euo pipefail
+            export PATH="/opt/homebrew/bin:$PATH"
+            eval "$(/opt/homebrew/bin/brew shellenv)" || true
+            if ! python3 -c "import tomllib" >/dev/null 2>&1; then
+              brew install python@3.13
+              PYBIN="$(brew --prefix python@3.13)/libexec/bin"
+              echo "export PATH=\"$PYBIN:$PATH\"" >> "$BASH_ENV"
+            fi
+            brew install llvm lld mtools dtc cmake ninja pkgconf bison rustup zstd openssl@3
+            if ! command -v unifdef >/dev/null; then
+              brew install unifdef
+            fi
+            {
+              echo "export PATH=\"$(brew --prefix unifdef)/bin:$(brew --prefix llvm)/bin:$(brew --prefix rustup)/bin:\$HOME/.cargo/bin:\$PATH\""
+            } >> "$BASH_ENV"
+
+      - run:
+          name: Install the Rust toolchain for NativeMetal (rust-src for -Z build-std)
+          command: |
+            set -euo pipefail
+            export PATH="/opt/homebrew/bin:$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH"
+            rustup set profile minimal
+            if rustup toolchain install 1.98.0 --component rust-src; then
+              rustup default 1.98.0
+            else
+              echo "1.98.0 is not published; using stable with rust-src"
+              rustup toolchain install stable --component rust-src
+              rustup default stable
+            fi
+            rustup component add rust-src || true
+            rustup toolchain list
+            cargo --version && rustc --version
+
+      - run:
+          name: Place the SM8550 platform kit
+          command: |
+            set -euo pipefail
+            git init -q "$RUNNER_TEMP/sm8550"
+            git -C "$RUNNER_TEMP/sm8550" remote add origin https://github.com/UniXNU/UniXNU-sm8550-common.git
+            git -C "$RUNNER_TEMP/sm8550" fetch -q --depth=1 origin 507be685956d29a7e0f256f44547b732618c5375
+            git -C "$RUNNER_TEMP/sm8550" checkout -q FETCH_HEAD -- kits/Sm8550Platform
+            mkdir -p kits
+            rm -rf kits/Sm8550Platform
+            cp -a "$RUNNER_TEMP/sm8550/kits/Sm8550Platform" kits/Sm8550Platform
+            ls -la kits/Sm8550Platform | head
+
+      - run:
+          name: Report toolchain and disk
+          command: |
+            sw_vers
+            uname -m
+            xcodebuild -version
+            xcrun --sdk macosx --show-sdk-version
+            clang --version | head -n 1
+            python3 --version
+            ls -d /Applications/Xcode_*.app || true
+            df -h /Users/circleci
+
+      - run:
+          name: Fetch the WSL kernel bundle and the system volume template
+          command: |
+            set -euo pipefail
+            mkdir -p "$RUNNER_TEMP"
+            curl -fsSL --retry 3 "https://github.com/venjoyy/UniXNU-iceland/releases/download/ci-inputs/iceland-kernel-bundle.tar.gz" -o "$RUNNER_TEMP/kernel-bundle.tar.gz"
+            curl -fsSL --retry 3 "https://github.com/venjoyy/UniXNU-iceland/releases/download/ci-inputs/osroot-template.tar.gz" -o "$RUNNER_TEMP/osroot-template.tar.gz"
+            ls -lh "$RUNNER_TEMP/kernel-bundle.tar.gz" "$RUNNER_TEMP/osroot-template.tar.gz"
+            mkdir -p "$RUNNER_TEMP/bundle"
+            tar -xzf "$RUNNER_TEMP/kernel-bundle.tar.gz" -C "$RUNNER_TEMP/bundle"
+            sudo mkdir -p "$RUNNER_TEMP/osroot"
+            sudo tar -xzpf "$RUNNER_TEMP/osroot-template.tar.gz" -C "$RUNNER_TEMP/osroot"
+            test -s "$RUNNER_TEMP/osroot/sbin/launchd"
+            test -s "$RUNNER_TEMP/osroot/usr/share/firmlinks"
+            sudo chmod 644 "$RUNNER_TEMP/osroot/usr/share/firmlinks"
+            head -c 4 "$RUNNER_TEMP/osroot/sbin/launchd" | od -An -tx1
+            test "$(find "$RUNNER_TEMP/osroot/System/Library/Templates/Data" | wc -l)" -gt 10000
+            df -h /Users/circleci
+
+      - run:
+          name: Restore the WSL kernel output and configure the work tree
+          command: |
+            set -euo pipefail
+            cp ci/iceland.local.toml unixnu.local.toml
+            ./unixnu defconfig iceland_macos_defconfig
+            mkdir -p "$WORK/kernel"
+            cp -a "$RUNNER_TEMP/bundle/kernel/." "$WORK/kernel/"
+            diff -u "$WORK/.config" "$RUNNER_TEMP/bundle/.config" || true
+            cp -a "$RUNNER_TEMP/bundle/.config" "$WORK/.config"
+            shasum -a 256 "$WORK/kernel/kernel.macho" "$WORK/kernel/kernel.json" "$RUNNER_TEMP/bundle/SILICIUM_UEFI.fd"
+            ./unixnu status > "$RUNNER_TEMP/status.txt" 2>&1 || true
+            sed -n '1,60p' "$RUNNER_TEMP/status.txt"
+
+      - run:
+          name: Create the 128 GiB Data seed (APFS, skip-setup, lab account)
+          command: |
+            set -euo pipefail
+            PYTHON="$(command -v python3)"
+            ( while true; do echo "[heartbeat seed] $(date)"; sleep 60; done ) &
+            HB=$!
+            trap 'kill $HB 2>/dev/null || true' EXIT
+            printf '{"name":"%s","password":"%s"}\n' "${UNIXNU_LAB_USER:-unixnu}" "${UNIXNU_LAB_PASSWORD:-password}" | \
+              sudo "$PYTHON" scripts/make-macos-data-seed.py "$RUNNER_TEMP/osroot" "$RUNNER_TEMP/data.dbr" \
+                --gib 128 --skip-setup --volume-uuid 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96 \
+                --user-stdin --auto-login
+            kill $HB 2>/dev/null || true
+            trap - EXIT
+            ls -lh "$RUNNER_TEMP/data.dbr"
+            df -h /Users/circleci
+
+      - run:
+          name: Build the payload (GPU addon, owner trust bundle, payload FAT volume)
+          command: |
+            set -euo pipefail
+            export UNIXNU_OS_ROOT="$RUNNER_TEMP/osroot"
+            export UNIXNU_TRUST_MODULES="$RUNNER_TEMP/bundle/trust"
+            test -n "${UNIXNU_UNIQUE_CHIP_ID:-}"
+            ( while true; do echo "[heartbeat payload] $(date)"; sleep 60; done ) &
+            HB=$!
+            trap 'kill $HB 2>/dev/null || true' EXIT
+            ./unixnu build payload --data-ramdisk "$RUNNER_TEMP/data.dbr"
+            kill $HB 2>/dev/null || true
+            trap - EXIT
+            cat "$WORK/payload/payload.json"
+
+      - save_cache:
+          key: iceland-mesa-v1
+          paths:
+            - build/mesa-tu-macos27
+            - build/mesa-compiler-host
+            - .cache/mesa-work
+            - .cache/mesa-venv
+            - .cache/mesa-tools
+
+      - run:
+          name: Pack the boot image
+          command: |
+            set -euo pipefail
+            ./unixnu bootimg --fd "$RUNNER_TEMP/bundle/SILICIUM_UEFI.fd" --dtb "$UNIXNU_DTB"
+            ls -lh "$WORK/boot/"
+            cat "$WORK/boot/boot.json" || true
+
+      - store_artifacts:
+          path: out/iceland/macos-27.3-26C5035r/iceland_macos/boot
+          destination: boot
+
+      - store_artifacts:
+          path: out/iceland/macos-27.3-26C5035r/iceland_macos/payload/payload.json
+          destination: payload
+
+      - run:
+          name: Collect build logs
+          when: always
+          command: |
+            mkdir -p "$RUNNER_TEMP/public-logs"
+            if [ -d "$WORK/logs" ]; then
+              cp -a "$WORK/logs/." "$RUNNER_TEMP/public-logs/" || true
+            fi
+            cp -a "$RUNNER_TEMP"/*.log "$RUNNER_TEMP/public-logs/" 2>/dev/null || true
+            rm -f "$RUNNER_TEMP/public-logs"/*.dbr
+            tar -czf "$RUNNER_TEMP/logs.tgz" -C "$RUNNER_TEMP" public-logs || true
+      - store_artifacts:
+          path: /Users/circleci/tmp/logs.tgz
+          destination: logs
