@@ -10,12 +10,11 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
       HOMEBREW_NO_ENV_HINTS: "1"
-      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
-      UNIXNU_DEVICE: /Users/circleci/project/device
-      UNIXNU_UEFI: /Users/circleci/project/uefi-iceland
-      UNIXNU_DTB: /Users/circleci/project/uefi-iceland/Platforms/OnePlus/icelandPkg/FdtBlob/kaanapali-oneplus-iceland.dtb
+      UNIXNU_DEVICE: /Users/distiller/project/device
+      UNIXNU_UEFI: /Users/distiller/project/uefi-iceland
+      UNIXNU_DTB: /Users/distiller/project/uefi-iceland/Platforms/OnePlus/icelandPkg/FdtBlob/kaanapali-oneplus-iceland.dtb
       WORK: out/iceland/macos-27.3-26C5035r/iceland_macos
-      RUNNER_TEMP: /Users/circleci/tmp
+      RUNNER_TEMP: /tmp/unixnu
     steps:
       - checkout
       - run:
@@ -24,6 +23,11 @@ jobs:
           command: |
             set -euo pipefail
             mkdir -p "$RUNNER_TEMP"
+            export DEVELOPER_DIR="$(xcode-select -p)"
+            test -d "$DEVELOPER_DIR"
+            echo "export DEVELOPER_DIR=\"$DEVELOPER_DIR\"" >> "$BASH_ENV"
+            echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+            ls -d /Applications/Xcode*.app || true
             if [ -f .gitmodules ]; then
               git submodule update --init --recursive
             fi
@@ -49,7 +53,11 @@ jobs:
           command: |
             set -euo pipefail
             export PATH="/opt/homebrew/bin:$PATH"
-            eval "$(/opt/homebrew/bin/brew shellenv)" || true
+            if [ -x /opt/homebrew/bin/brew ]; then
+              eval "$(/opt/homebrew/bin/brew shellenv)"
+            elif [ -x /usr/local/bin/brew ]; then
+              eval "$(/usr/local/bin/brew shellenv)"
+            fi
             if ! python3 -c "import tomllib" >/dev/null 2>&1; then
               brew install python@3.13
               PYBIN="$(brew --prefix python@3.13)/libexec/bin"
@@ -106,7 +114,7 @@ jobs:
             clang --version | head -n 1
             python3 --version
             ls -d /Applications/Xcode_*.app || true
-            df -h /Users/circleci
+            df -h "$HOME"
 
       - run:
           name: Fetch the WSL kernel bundle and the system volume template
@@ -126,7 +134,7 @@ jobs:
             sudo chmod 644 "$RUNNER_TEMP/osroot/usr/share/firmlinks"
             head -c 4 "$RUNNER_TEMP/osroot/sbin/launchd" | od -An -tx1
             test "$(find "$RUNNER_TEMP/osroot/System/Library/Templates/Data" | wc -l)" -gt 10000
-            df -h /Users/circleci
+            df -h "$HOME"
 
       - run:
           name: Restore the WSL kernel output and configure the work tree
@@ -159,7 +167,7 @@ jobs:
             kill $HB 2>/dev/null || true
             trap - EXIT
             ls -lh "$RUNNER_TEMP/data.dbr"
-            df -h /Users/circleci
+            df -h "$HOME"
 
       - run:
           name: Build the payload (GPU addon, owner trust bundle, payload FAT volume)
@@ -216,7 +224,7 @@ jobs:
             rm -f "$RUNNER_TEMP/public-logs"/*.dbr
             tar -czf "$RUNNER_TEMP/logs.tgz" -C "$RUNNER_TEMP" public-logs || true
       - store_artifacts:
-          path: /Users/circleci/tmp/logs.tgz
+          path: /tmp/unixnu/logs.tgz
           destination: logs
 
 workflows:
