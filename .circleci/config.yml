@@ -218,3 +218,8 @@ jobs:
       - store_artifacts:
           path: /Users/circleci/tmp/logs.tgz
           destination: logs
+
+workflows:
+  iceland_payload:
+    jobs:
+      - payload
