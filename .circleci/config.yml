@@ -63,12 +63,12 @@ jobs:
               PYBIN="$(brew --prefix python@3.13)/libexec/bin"
               echo "export PATH=\"$PYBIN:$PATH\"" >> "$BASH_ENV"
             fi
-            brew install llvm lld mtools dtc cmake ninja pkgconf bison rustup zstd openssl@3
+            brew install llvm lld mtools dtc cmake ninja pkgconf bison zstd openssl@3
             if ! command -v unifdef >/dev/null; then
               brew install unifdef
             fi
             {
-              echo "export PATH=\"$(brew --prefix unifdef)/bin:$(brew --prefix llvm)/bin:$(brew --prefix rustup)/bin:\$HOME/.cargo/bin:\$PATH\""
+              echo "export PATH=\"$(brew --prefix unifdef)/bin:$(brew --prefix llvm)/bin:\$HOME/.cargo/bin:\$PATH\""
             } >> "$BASH_ENV"
 
       - run:
@@ -76,7 +76,13 @@ jobs:
           no_output_timeout: 30m
           command: |
             set -euo pipefail
-            export PATH="/opt/homebrew/bin:$(brew --prefix rustup)/bin:$HOME/.cargo/bin:$PATH"
+            export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"
+            if ! command -v rustup >/dev/null 2>&1; then
+              curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o "$RUNNER_TEMP/rustup-init.sh"
+              sh "$RUNNER_TEMP/rustup-init.sh" -y --profile minimal --default-toolchain none
+            fi
+            export PATH="$HOME/.cargo/bin:$PATH"
+            echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> "$BASH_ENV"
             rustup set profile minimal
             if rustup toolchain install 1.98.0 --component rust-src; then
               rustup default 1.98.0
