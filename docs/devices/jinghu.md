@@ -6,7 +6,7 @@
 
 小米 Pad 7 Ultra 12GB 机型的原生 macOS 离线适配。仅验证主机代码与原厂资料，未启动平板。
 
-Source record: [porting.toml](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/porting.toml), `9ad85e91d70cf313d1ff80b072868c838b166bec`.
+Source record: [porting.toml](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/porting.toml), `8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6`.
 
 This page is generated from the device record.
 
@@ -46,7 +46,7 @@ Components: `XnuPrelink`.
 
 ### Development findings {#configuration-findings}
 
-- 原生工作流新增两个独立 IOKit 对象的编译步骤。逐一比对同次构建的处理器架构与部署版本，内核、驱动分别报告。
+- 两种 Linux 架构对存储回放和显示完成路径执行 ASan 和 UBSan 检查。固定版本的真实回调仅进入主机测试。
 
 ### Completion criteria {#configuration-completion}
 
@@ -62,7 +62,7 @@ Components: `XnuPrelink`.
 
 ### Evidence {#configuration-evidence}
 
-- `source`: [确认 5 个组件取自预期源码。处理器使用玄戒实现，子模块提交与组件目录默认值有差异。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/tools/integration.py)
+- `source`: [确认 5 个组件取自预期源码。处理器使用玄戒实现，子模块提交与组件目录默认值有差异。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/tools/integration.py)
 
 ## Firmware and boot {#firmware}
 
@@ -80,11 +80,11 @@ Components: `DarwinBoot`.
 
 ### Procedure {#firmware-procedure}
 
-- 模拟固件服务，检查视频参数、内存表和设备树配置表，对比内存盘与文件系统两种交接路径。
+- 模拟固件服务，检查视频参数、内存表和设备树配置表，对比内存盘与文件系统两种交接路径。用 tools.firmware\_events 回放优先级变化和退出重试。
 
 ### Development findings {#firmware-findings}
 
-- 两次完整固件生成与读回通过。第二次核对 10 个模块，验证早期驱动顺序和六个文件服务相关模块的协议编号。
+- 原版 Mu 队列与定时器通过五组场景。DarwinBoot 与 Mu 退出重试共九组，含连续标识过期后第三次取表失败，以及第二次退出返回设备错误。仅在主机回放。
 
 ### Completion criteria {#firmware-completion}
 
@@ -100,7 +100,7 @@ Components: `DarwinBoot`.
 
 ### Evidence {#firmware-evidence}
 
-- `source`: [Ultra 固件提供设备树表。仍需对接启动载荷的交接方式。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/firmware/probe.c)
+- `source`: [Ultra 固件提供设备树表。仍需对接启动载荷的交接方式。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/firmware/probe.c)
 
 ## CPU and interrupts {#cpu}
 
@@ -138,7 +138,7 @@ Components: `ArmCpu`, `ArmDTPlatform`.
 
 ### Evidence {#cpu-evidence}
 
-- `source`: [16 个处理器槽位足够。38.4 MHz 到 24 MHz 的换算比为 5/8。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/tools/kernel_logic.py)
+- `source`: [16 个处理器槽位足够。38.4 MHz 到 24 MHz 的换算比为 5/8。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/tools/kernel_logic.py)
 
 ## Memory and DMA {#memory}
 
@@ -154,11 +154,11 @@ Components: `ArmCpu`, `ArmDTPlatform`.
 
 ### Procedure {#memory-procedure}
 
-- 检查 26 个固定保留区、边界、固件内存段与对齐规则。
+- 检查 26 个固定保留区、边界、固件内存段与对齐规则。另用 tools.interop 比较同一份合成输入在 Mu、本地解析器和 O80Capacity 中的结果。
 
 ### Development findings {#memory-findings}
 
-- 10 次合成交接确认缓存优先、解析拒绝仍会发布 12 GiB 默认值。另有 10 组布局在使用已链接内核的偏移后失去 3 GiB 空间。
+- 固定版本的三方内存比较通过 17 组合成输入，包含 12 GiB 和 16 GiB。导出清单记录每个输入的摘要、预期上界、拒绝原因和高区排除字节数。
 
 ### Completion criteria {#memory-completion}
 
@@ -174,7 +174,7 @@ Components: `ArmCpu`, `ArmDTPlatform`.
 
 ### Evidence {#memory-evidence}
 
-- `source`: [Mu 原版解析器回放静态 O80 得到 8 GiB。12 GiB 为目标规格，运行时保留区仍未知。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/tools/ram.py)
+- `source`: [Mu 原版解析器回放静态 O80 得到 8 GiB。12 GiB 为目标规格，运行时保留区仍未知。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/tools/ram.py)
 
 ## Storage and root {#storage}
 
@@ -190,11 +190,11 @@ Components: `ArmCpu`, `ArmDTPlatform`.
 
 ### Procedure {#storage-procedure}
 
-- 只对比寄存器范围与公共层模拟块设备测试。
+- 用 python -m tools.storage 核对控制器查找、服务挂接和块请求。在合成控制器上运行原版启动、传输、停止与资源释放方法。
 
 ### Development findings {#storage-findings}
 
-- XringUfs.cpp 的 22 个必需外部名称与本次内核全部匹配。未把对象链接进内核或运行存储读写。固件另行验证了 UFS、磁盘、分区及 FAT 模块。
+- 真实控制逻辑在模拟后端完成 23 组启动拒绝、6 组成功及退出。三种部分失败都只回报已完成的 64 KiB，后续均能读取最后一块。真实控制器尚未接入。
 
 ### Completion criteria {#storage-completion}
 
@@ -206,11 +206,11 @@ Components: `ArmCpu`, `ArmDTPlatform`.
 
 ### Next action {#storage-next_action}
 
-- 先用独立样本验证只读链路，任何写入另行确认。
+- 验证只读类初始化、提供服务的节点与挂接失败清理。控制器交接和只读介质发布仍待核实。
 
 ### Evidence {#storage-evidence}
 
-- `source`: [记录时 B 槽正在使用。分区别名不能给出扇区范围。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/dts/jinghu.dts)
+- `source`: [记录时 B 槽正在使用。分区别名不能给出扇区范围。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/dts/jinghu.dts)
 
 ## Display {#display}
 
@@ -228,11 +228,11 @@ Components: `GopFramebuffer`.
 
 ### Procedure {#display-procedure}
 
-- 把固件的定时刷新回调和退出回调接到模拟寄存器上，检查提交次数。
+- 模拟固件刷新和退出回调。用 tools.frame\_stage 对照两种方向的整帧结果，用 tools.interop 核对局部复制，用 tools.display\_swap 回放完成和取消。
 
 ### Development findings {#display-findings}
 
-- NativeGOPPresenter 独立目标文件的 352 个外部必需名称中，351 个在当前内核找到。缺少 native\_legacy\_gpu\_complete，来自依赖生成接口头文件的 NativeLegacyDisplay。
+- 运行原版提交、等待、完成和取消函数及显示类的两级回调。24 次合成交接中正常完成 14 次、返回错误 4 次、取消 6 次。未连接真实 GPU 或屏幕。
 
 ### Completion criteria {#display-completion}
 
@@ -244,11 +244,11 @@ Components: `GopFramebuffer`.
 
 ### Next action {#display-next_action}
 
-- 在模拟环境先验证新的内核刷新状态处理，再决定硬件接入方案。
+- 补齐匹配的显示接口与工作队列，验证真实完成通知和面板持续刷新。映射失败时另行验证客户端清理。
 
 ### Evidence {#display-evidence}
 
-- `source`: [固件退出时取消约 30 Hz 的刷新定时器。正确取得帧缓冲地址也可能只显示静态画面。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/tests/gop_test.c)
+- `source`: [固件退出时取消约 30 Hz 的刷新定时器。正确取得帧缓冲地址也可能只显示静态画面。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/tests/gop_test.c)
 
 ## Input {#input}
 
@@ -264,11 +264,11 @@ Components: `GopFramebuffer`.
 
 ### Procedure {#input-procedure}
 
-- 核对文件头，模拟两次读取、切换帧、手指和笔数据。
+- 核对文件头，模拟两次读取、切换帧、手指和笔数据。将同一合成矩阵交给两个解码器，逐帧比较触点集合。
 
 ### Development findings {#input-findings}
 
-- 三个汇顶目标文件改用系统配置指定的 arm64e-apple-ios27.0 底层部署标记，分别通过 UniXNU 的对象检查。未注册输入服务。
+- O80 的 51 × 76 整数解码与 PaeoniaOS 参考程序对照，229 帧触点数量一致，各轴相差不超过一个像素。
 
 ### Completion criteria {#input-completion}
 
@@ -284,7 +284,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#input-evidence}
 
-- `source`: [两个配置编号均不同于旧驱动常量。旧驱动对固件总线字段的解释也与设备树冲突。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/drivers/Goodix/jh_info.c)
+- `source`: [两个配置编号均不同于旧驱动常量。旧驱动对固件总线字段的解释也与设备树冲突。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/drivers/Goodix/jh_info.c)
 
 ## GPU {#gpu}
 
@@ -320,7 +320,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#gpu-evidence}
 
-- `source`: [解析到 9 段，模拟映射 240 页，使用 10 张页表。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/fixtures/firmware.json)
+- `source`: [解析到 9 段，模拟映射 240 页，使用 10 张页表。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/fixtures/firmware.json)
 
 ## Network {#network}
 
@@ -356,7 +356,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#network-evidence}
 
-- `source`: [三份固件文件都与 7S Pro 清单一致。校准与供电仍属板级工作。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/tools/native.py)
+- `source`: [三份固件文件都与 7S Pro 清单一致。校准与供电仍属板级工作。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/tools/native.py)
 
 ## Audio {#audio}
 
@@ -392,7 +392,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#audio-evidence}
 
-- `source`: [两者的功放描述存在差异，兼容标识不足以推断焊接型号。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/target.toml)
+- `source`: [两者的功放描述存在差异，兼容标识不足以推断焊接型号。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/target.toml)
 
 ## Power {#power}
 
@@ -428,7 +428,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#power-evidence}
 
-- `source`: [公共层可以测试边界条件，板级热保护缺少实测。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/tools/native.py)
+- `source`: [公共层可以测试边界条件，板级热保护缺少实测。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/tools/native.py)
 
 ## Image assembly {#packaging}
 
@@ -448,7 +448,7 @@ Components: `GopFramebuffer`.
 
 ### Development findings {#packaging-findings}
 
-- 可重复生成离线硬件描述与局部目标文件。
+- 板级归档仍仅用于隔离的链接诊断，内存测试包只含合成源码、清单和许可。没有发布镜像或内核。
 
 ### Completion criteria {#packaging-completion}
 
@@ -464,7 +464,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#packaging-evidence}
 
-- `source`: [可重复生成离线硬件描述与局部目标文件。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/board.toml)
+- `source`: [可重复生成离线硬件描述与局部目标文件。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/board.toml)
 
 ## Diagnostics {#diagnostics}
 
@@ -484,7 +484,7 @@ Components: `GopFramebuffer`.
 
 ### Development findings {#diagnostics-findings}
 
-- 第三和第四次构建均通过真实内核离线复制。十段布局相同，九段摘要一致，仅 \_\_TEXT 摘要不同。未确定段内具体差异。
+- 只读块设备测试新增 128 块合成介质，逐字节核对 33 块分段读取、失败回调、引用与队列恢复。使用固定版原始启动和读请求函数。
 
 ### Completion criteria {#diagnostics-completion}
 
@@ -500,6 +500,6 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#diagnostics-evidence}
 
-- `source`: [验证报告明确区分主机测试和实机结果。](https://github.com/yanghoalin/UniXNU-jinghu/blob/9ad85e91d70cf313d1ff80b072868c838b166bec/check.py)
+- `source`: [验证报告明确区分主机测试和实机结果。](https://github.com/yanghoalin/UniXNU-jinghu/blob/8aa020403bf67b31d63f3a6fe3f7f1caeb7a46a6/check.py)
 
 </div>

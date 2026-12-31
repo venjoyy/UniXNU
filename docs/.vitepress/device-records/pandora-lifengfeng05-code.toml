@@ -341,7 +341,7 @@ evidence = [
 id = "packaging"
 status = "planned"
 components = ["XnuPrelink"]
-paths = ["board.toml", ".github/workflows/kernel.yml", "uefi-overlay/Platforms/Xiaomi/pandoraPkg/README.md", "uefi-overlay/Platforms/Xiaomi/pandoraPkg/pandora.dec"]
+paths = ["board.toml", ".github/workflows/kernel.yml", ".github/workflows/loader.yml", "tools/loader", "uefi-overlay/Platforms/Xiaomi/pandoraPkg/README.md", "uefi-overlay/Platforms/Xiaomi/pandoraPkg/pandora.dec"]
 inputs = [
   "The kernel needs the original 24C69 kernel collection and the root images of the same build.",
 ]
@@ -381,6 +381,7 @@ limits = [
   "The third hardware boot showed the UniXNU menu itself: logo, the four actions, and drivers 0 loaded / 0 failed, kits 0, acpi 0, with no entry found in red. The application runs, so BDS and the boot chain work, but the payload volume was never mounted and the built-in configuration has no boot entries.",
   "The payload handoff is a fixed-address mailbox: BootShim.S stores magic UNXNRDK1, the payload pointer and its length into 0xA70FF000, described there as inside FD Reserved, and UniXNURamDiskDxe reads the same address. That only holds when the volume sits at 0xA7100000, which the reference port uses; pandora inherited 0xC6900000 from the SM8850 package, so the mailbox landed in unrelated memory. [uefi_fd] base is 0xA7100000 now and the UEFI stack follows at 0xA760D000.",
   "The payload does carry its own configuration: payload.py writes EFI/UniXNU/unixnu.toml with an xnu entry pointing at Payloads/kernel.macho, so a mounted volume gives the menu its entries without further files.",
+  "The ADT the launcher boots carries everything the kernel reads before it has a console: chosen with dram-base, dram-size and random-seed, cpus with timebase-frequency and clock-frequency, arm-io and interrupt-controller, chip-id, unique-chip-id, and sweet-fbcon with reg, width, height and stride. tools/loader/check-adt.py checks those properties and workflows/loader.yml runs it, because a missing property stops the kernel before serial_init, where nothing can report it.",
   "No kernel log yet: the run stopped at the menu before DarwinBoot handed off to XNU. The area stays planned until a boot reaches XNU.",
   "GitHub disabled Actions for the repository, so no workflow can be dispatched until it is re-enabled in the repository settings.",
 ]

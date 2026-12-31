@@ -6,7 +6,7 @@
 
 Xiaomi 17 Pro \(pandora, SM8850\) runs iOS 27.3 build 24C69 through the UniXNU tooling in this repository. Configuration exists; firmware, storage, display, input, GPU and network work is still planned, and each area records what it needs next.
 
-Source record: [porting.toml](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/porting.toml), `f13780dbc686ac3165ff1f97e0fe908ced69d4a0`.
+Source record: [porting.toml](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/porting.toml), `80c5a4b6bc52264b43c325fca1b66104b6ad9de6`.
 
 This page is generated from the device record.
 
@@ -75,10 +75,10 @@ Components: `ArmDTPlatform`, `ArmCpu`, `XnuPrelink`, `DarwinBoot`, `RamBlock`, `
 
 ### Evidence {#configuration-evidence}
 
-- `source`: [Board identity, components, archives and payload inputs for pandora.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
-- `source`: [SM8850 SoC manifest with the reviewed source revision.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/soc/soc.toml)
-- `source`: [OS profile for Apple build 24C69 on arm64e.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/os-profiles/ios-27.3-24C69/profile.toml)
-- `source`: [Kernel workflow that runs the documented unixnu sequence on macos-26.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/.github/workflows/kernel.yml)
+- `source`: [Board identity, components, archives and payload inputs for pandora.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
+- `source`: [SM8850 SoC manifest with the reviewed source revision.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/soc/soc.toml)
+- `source`: [OS profile for Apple build 24C69 on arm64e.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/os-profiles/ios-27.3-24C69/profile.toml)
+- `source`: [Kernel workflow that runs the documented unixnu sequence on macos-26.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/.github/workflows/kernel.yml)
 
 ## Firmware and boot {#firmware}
 
@@ -118,7 +118,7 @@ Components: `DarwinBoot`.
 
 ### Evidence {#firmware-evidence}
 
-- `source`: [Firmware section with the pandora DSC and FD paths plus the placeholder preflight.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [Firmware section with the pandora DSC and FD paths plus the placeholder preflight.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
 
 ## CPU and interrupts {#cpu}
 
@@ -157,7 +157,7 @@ Components: `ArmCpu`.
 
 ### Evidence {#cpu-evidence}
 
-- `source`: [CPU nodes, affinity values and cluster types.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/dts/pandora.dts)
+- `source`: [CPU nodes, affinity values and cluster types.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/dts/pandora.dts)
 
 ## Memory and DMA {#memory}
 
@@ -195,7 +195,7 @@ Components: `DarwinBoot`.
 
 ### Evidence {#memory-evidence}
 
-- `source`: [Placeholder ADT memory window for the boot bring-up.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [Placeholder ADT memory window for the boot bring-up.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
 
 ## Storage and root {#storage}
 
@@ -234,7 +234,7 @@ Components: `RamBlock`, `VerifiedRoot`.
 
 ### Evidence {#storage-evidence}
 
-- `source`: [Disabled UFS controller and PHY nodes with placeholder addresses.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/dts/pandora.dts)
+- `source`: [Disabled UFS controller and PHY nodes with placeholder addresses.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/dts/pandora.dts)
 
 ## Display {#display}
 
@@ -273,7 +273,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#display-evidence}
 
-- `source`: [Splash region node applied to the boot image device tree.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [Splash region node applied to the boot image device tree.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
 
 ## Input {#input}
 
@@ -309,7 +309,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#input-evidence}
 
-- `source`: [Button declaration with the three pandora keys.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/dts/pandora.dts)
+- `source`: [Button declaration with the three pandora keys.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/dts/pandora.dts)
 
 ## GPU {#gpu}
 
@@ -345,7 +345,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#gpu-evidence}
 
-- `source`: [GPU switch disabled for the SM8850 board.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/configs/pandora_ipados27_defconfig)
+- `source`: [GPU switch disabled for the SM8850 board.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/configs/pandora_ipados27_defconfig)
 
 ## Network {#network}
 
@@ -381,7 +381,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#network-evidence}
 
-- `source`: [Component list without network drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [Component list without network drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
 
 ## Audio {#audio}
 
@@ -417,7 +417,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#audio-evidence}
 
-- `source`: [Component list without audio drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [Component list without audio drivers.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
 
 ## Power {#power}
 
@@ -453,7 +453,7 @@ Components: `GopFramebuffer`.
 
 ### Evidence {#power-evidence}
 
-- `source`: [Payload arguments used for the first test session.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/board.toml)
+- `source`: [Payload arguments used for the first test session.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/board.toml)
 
 ## Image assembly {#packaging}
 
@@ -506,6 +506,7 @@ Components: `XnuPrelink`.
 - The third hardware boot showed the UniXNU menu itself: logo, the four actions, and drivers 0 loaded / 0 failed, kits 0, acpi 0, with no entry found in red. The application runs, so BDS and the boot chain work, but the payload volume was never mounted and the built-in configuration has no boot entries.
 - The payload handoff is a fixed-address mailbox: BootShim.S stores magic UNXNRDK1, the payload pointer and its length into 0xA70FF000, described there as inside FD Reserved, and UniXNURamDiskDxe reads the same address. That only holds when the volume sits at 0xA7100000, which the reference port uses; pandora inherited 0xC6900000 from the SM8850 package, so the mailbox landed in unrelated memory. \[uefi\_fd\] base is 0xA7100000 now and the UEFI stack follows at 0xA760D000.
 - The payload does carry its own configuration: payload.py writes EFI/UniXNU/unixnu.toml with an xnu entry pointing at Payloads/kernel.macho, so a mounted volume gives the menu its entries without further files.
+- The ADT the launcher boots carries everything the kernel reads before it has a console: chosen with dram-base, dram-size and random-seed, cpus with timebase-frequency and clock-frequency, arm-io and interrupt-controller, chip-id, unique-chip-id, and sweet-fbcon with reg, width, height and stride. tools/loader/check-adt.py checks those properties and workflows/loader.yml runs it, because a missing property stops the kernel before serial\_init, where nothing can report it.
 - No kernel log yet: the run stopped at the menu before DarwinBoot handed off to XNU. The area stays planned until a boot reaches XNU.
 - GitHub disabled Actions for the repository, so no workflow can be dispatched until it is re-enabled in the repository settings.
 
@@ -515,7 +516,7 @@ Components: `XnuPrelink`.
 
 ### Evidence {#packaging-evidence}
 
-- `source`: [Kernel workflow with artifact upload of the kernel and every step log.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/.github/workflows/kernel.yml)
+- `source`: [Kernel workflow with artifact upload of the kernel and every step log.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/.github/workflows/kernel.yml)
 
 ## Diagnostics {#diagnostics}
 
@@ -551,6 +552,6 @@ Components: `XnuPrelink`.
 
 ### Evidence {#diagnostics-evidence}
 
-- `source`: [Job summary and log artifact for each run.](https://github.com/lifengfeng05-code/UniXNU/blob/f13780dbc686ac3165ff1f97e0fe908ced69d4a0/.github/workflows/kernel.yml)
+- `source`: [Job summary and log artifact for each run.](https://github.com/lifengfeng05-code/UniXNU/blob/80c5a4b6bc52264b43c325fca1b66104b6ad9de6/.github/workflows/kernel.yml)
 
 </div>
