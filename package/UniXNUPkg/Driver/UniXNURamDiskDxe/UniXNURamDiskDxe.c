@@ -224,7 +224,7 @@ PublishInitrd (
   UINT64      End;
   EFI_HANDLE  Handle;
 
-  CONST UINT64 *Mailbox = (CONST UINT64 *)(UINTN)0xA70FF000ULL;
+  CONST UINT64 *Mailbox = (CONST UINT64 *)(UINTN)0xC68FF000ULL;
 
   if ((Mailbox[0] == 0x314B44524E584E55ULL) && (Mailbox[1] != 0) &&
       (Mailbox[2] >= PACKED_HEADER_SIZE) && (Mailbox[2] <= 256ULL * 1024 * 1024) &&
