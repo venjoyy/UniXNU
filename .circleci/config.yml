@@ -204,16 +204,7 @@ jobs:
             ( while true; do echo "[heartbeat firmware] $(date)"; sleep 60; done ) &
             HB=$!
             trap 'kill $HB 2>/dev/null || true' EXIT
-            python3 - <<'PY'
-            from pathlib import Path
-            p = Path('drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c')
-            s = p.read_text()
-            old = '(U32 (Data + Header + 8) != U32 (Data + 8)) ||'
-            new = '((U32 (Data + Header + 8) & 0x00ffffff) != (U32 (Data + 8) & 0x00ffffff)) ||'
-            assert s.count(old) == 1, 'DarwinBoot subtype check not found'
-            p.write_text(s.replace(old, new))
-            print('patched DarwinBoot fileset cpusubtype comparison')
-            PY
+            python3 -c 'from pathlib import Path; p = Path("drivers/DarwinBoot/DarwinBootPkg/Driver/DarwinBoot.c"); s = p.read_text(); old = "(U32 (Data + Header + 8) != U32 (Data + 8)) ||"; new = "((U32 (Data + Header + 8) & 0x00ffffff) != (U32 (Data + 8) & 0x00ffffff)) ||"; assert s.count(old) == 1, "DarwinBoot subtype check not found"; p.write_text(s.replace(old, new)); print("patched DarwinBoot fileset cpusubtype comparison")'
             ./unixnu build package firmware --target DEBUG
             kill $HB 2>/dev/null || true
             trap - EXIT
