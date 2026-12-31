@@ -35,7 +35,7 @@ jobs:
             git -C device checkout iceland-wsl-payload
             git clone https://github.com/venjoyy/UniXNU-sm8850-common-ci.git UniXNU-sm8850-common
             git -C UniXNU-sm8850-common checkout iceland-wsl-payload
-            git clone --depth 1 --branch iceland https://github.com/UniXNU/uefi-iceland.git uefi-iceland
+            git clone --depth 1 --branch iceland https://github.com/venjoyy/uefi-iceland.git uefi-iceland
 
       - restore_cache:
           keys:
@@ -196,6 +196,19 @@ jobs:
             trap - EXIT
             cat "$WORK/payload/payload.json"
 
+      - run:
+          name: Build UEFI firmware (patched BootShim + RamDiskDxe)
+          no_output_timeout: 45m
+          command: |
+            set -euo pipefail
+            ( while true; do echo "[heartbeat firmware] $(date)"; sleep 60; done ) &
+            HB=$!
+            trap 'kill $HB 2>/dev/null || true' EXIT
+            ./unixnu build package firmware --target DEBUG
+            kill $HB 2>/dev/null || true
+            trap - EXIT
+            ls -l "$HOME/project/uefi-iceland/Build/icelandPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd"
+
       - save_cache:
           key: iceland-mesa-v1
           paths:
@@ -210,13 +223,17 @@ jobs:
           no_output_timeout: 30m
           command: |
             set -euo pipefail
-            ./unixnu bootimg --fd "$RUNNER_TEMP/bundle/SILICIUM_UEFI.fd" --dtb "$UNIXNU_DTB"
+            ./unixnu bootimg --fd "$UNIXNU_UEFI/Build/icelandPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd" --dtb "$UNIXNU_DTB"
             ls -lh "$WORK/boot/"
             cat "$WORK/boot/boot.json" || true
 
       - store_artifacts:
           path: out/iceland/macos-27.3-26C5035r/iceland_macos/boot
           destination: boot
+
+      - store_artifacts:
+          path: /Users/distiller/project/uefi-iceland/Build/icelandPkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd
+          destination: firmware
 
       - store_artifacts:
           path: out/iceland/macos-27.3-26C5035r/iceland_macos/payload/payload.json
