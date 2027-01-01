@@ -104,7 +104,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [OnePlus 15T](/devices/models/fairlady) | fairlady | SM8850 | 1 |
 | [OnePlus 6T](/devices/models/fajita) | fajita | SDM845 | 2 |
 | [LG V50 ThinQ \(LM-V500, flashlm\)](/devices/models/flashlm) | flashlm | SM8150 | 1 |
-| [Xiaomi 13](/devices/models/fuxi) | fuxi | SM8550 | 24 |
+| [Xiaomi 13](/devices/models/fuxi) | fuxi | SM8550 | 25 |
 | [Gree G0245D \(格力手机 / 色界\)](/devices/models/g0245d) | g0245d | msm8996 | 2 |
 | [Gree G0345D \(格力手机 G3\)](/devices/models/g0345d) | g0345d | msm8996 | 1 |
 | [Preliminary garnet bring-up; not bootable](/devices/models/garnet) | garnet | SM7435 | 1 |
@@ -147,7 +147,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Dell Latitude 7455 \(Snapdragon X Elite X1E-80-100, Adreno X1-85\): native EL1 4 KiB macOS 27.3 bring-up via stock ARM64 UEFI](/devices/models/latitude-7455) | latitude-7455 | X1E-80-100 | 1 |
 | [Xiaomi Redmi Note 7 \(eMMC, 4 GB DRAM, 1080x2340 panel\)](/devices/models/lavender) | lavender | SDM660 | 1 |
 | [OnePlus 9R](/devices/models/lemonades) | lemonades | SM8250 | 1 |
-| [Xiaomi Pad 6 Pro](/devices/models/liuqin) | liuqin | SM8475 | 9 |
+| [Xiaomi Pad 6 Pro](/devices/models/liuqin) | liuqin | SM8475 | 10 |
 | [Redmi K30 Pro Zoom Edition](/devices/models/lmipro) | lmipro | SM8250 | 2 |
 | [Microsoft Lumia 950](/devices/models/lumia950) | lumia950 | MSM8992 | 4 |
 | [Xiaomi Civi 5 Pro](/devices/models/luming) | luming | SM8735 | 2 |
@@ -167,7 +167,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Xiaomi Redmi K40S \(munch, 22021211RC\)](/devices/models/munch) | munch | SM8250 | 4 |
 | [Xiaomi Pad 7 Pro](/devices/models/muyu) | muyu | SM8635 | 6 |
 | [Redmi K90 Pro Max / Poco F8 Ultra](/devices/models/myron) | myron | SM8850 | 2 |
-| [Xiaomi Pad 5](/devices/models/nabu) | nabu | SM8150 | 9 |
+| [Xiaomi Pad 5](/devices/models/nabu) | nabu | SM8150 | 10 |
 | [Motorola Moto Z2 Force](/devices/models/nash) | nash | MSM8998 | 1 |
 | [OnePlus 10 Pro 5G](/devices/models/negroni) | negroni | SM8450 | 1 |
 | [Xiaomi 17 Ultra](/devices/models/nezha) | nezha | SM8850 | 1 |

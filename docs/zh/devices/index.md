@@ -104,7 +104,7 @@ fastboot flash boot_a boot-8gb.img
 | [一加 15T](/zh/devices/models/fairlady) | fairlady | SM8850 | 1 |
 | [一加 6T](/zh/devices/models/fajita) | fajita | SDM845 | 2 |
 | [LG V50 ThinQ \(LM-V500, flashlm\)](/zh/devices/models/flashlm) | flashlm | SM8150 | 1 |
-| [小米 13](/zh/devices/models/fuxi) | fuxi | SM8550 | 24 |
+| [小米 13](/zh/devices/models/fuxi) | fuxi | SM8550 | 25 |
 | [Gree G0245D \(格力手机 / 色界\)](/zh/devices/models/g0245d) | g0245d | msm8996 | 2 |
 | [Gree G0345D \(格力手机 G3\)](/zh/devices/models/g0345d) | g0345d | msm8996 | 1 |
 | [Preliminary garnet bring-up; not bootable](/zh/devices/models/garnet) | garnet | SM7435 | 1 |
@@ -147,7 +147,7 @@ fastboot flash boot_a boot-8gb.img
 | [Dell Latitude 7455 \(Snapdragon X Elite X1E-80-100, Adreno X1-85\): native EL1 4 KiB macOS 27.3 bring-up via stock ARM64 UEFI](/zh/devices/models/latitude-7455) | latitude-7455 | X1E-80-100 | 1 |
 | [Xiaomi Redmi Note 7 \(eMMC, 4 GB DRAM, 1080x2340 panel\)](/zh/devices/models/lavender) | lavender | SDM660 | 1 |
 | [一加 9R](/zh/devices/models/lemonades) | lemonades | SM8250 | 1 |
-| [小米平板 6 Pro](/zh/devices/models/liuqin) | liuqin | SM8475 | 9 |
+| [小米平板 6 Pro](/zh/devices/models/liuqin) | liuqin | SM8475 | 10 |
 | [Redmi K30 Pro 变焦版](/zh/devices/models/lmipro) | lmipro | SM8250 | 2 |
 | [Microsoft Lumia 950](/zh/devices/models/lumia950) | lumia950 | MSM8992 | 4 |
 | [小米 Civi 5 Pro](/zh/devices/models/luming) | luming | SM8735 | 2 |
@@ -167,7 +167,7 @@ fastboot flash boot_a boot-8gb.img
 | [Xiaomi Redmi K40S \(munch, 22021211RC\)](/zh/devices/models/munch) | munch | SM8250 | 4 |
 | [Xiaomi Pad 7 Pro](/zh/devices/models/muyu) | muyu | SM8635 | 6 |
 | [Redmi K90 Pro Max / Poco F8 Ultra](/zh/devices/models/myron) | myron | SM8850 | 2 |
-| [小米平板 5](/zh/devices/models/nabu) | nabu | SM8150 | 9 |
+| [小米平板 5](/zh/devices/models/nabu) | nabu | SM8150 | 10 |
 | [摩托罗拉 Moto Z2 Force](/zh/devices/models/nash) | nash | MSM8998 | 1 |
 | [一加 10 Pro 5G](/zh/devices/models/negroni) | negroni | SM8450 | 1 |
 | [Xiaomi 17 Ultra](/zh/devices/models/nezha) | nezha | SM8850 | 1 |
