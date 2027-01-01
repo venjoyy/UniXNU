@@ -60,7 +60,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Nothing Phone \(3a\)](/devices/models/asteroids) | asteroids | SM7635 | 2 |
 | [OnePlus Ace 3 PJE110](/devices/models/aston) | aston | SM8550 | 3 |
 | [XREAL Android XR Puck \(Aura\), Qualcomm SXR2330P](/devices/models/axrpuck) | axrpuck | niobe | 1 |
-| [Xiaomi MIX Fold 3](/devices/models/babylon) | babylon | SM8550 | 2 |
+| [Xiaomi MIX Fold 3](/devices/models/babylon) | babylon | SM8550 | 3 |
 | [Lenovo Legion Tab Y700 Gen 5 \(TB323FU / baldur, SM8850P\): iPadOS 27.0.1 bring-up merging y700g5-macos UEFI/storage with UniXNU-wuji iPadOS 27 support](/devices/models/baldur) | baldur | SM8850P | 1 |
 | [BBK/EEBBK A2, X2 and X2P tablet \(ums512\_1h190, Unisoc T610 / UMS512 SharkL5Pro\)](/devices/models/bbk-a2) | bbk-a2 | UMS512 | 1 |
 | [Legion Y900 11 — single-core XNU early boot](/devices/models/beryl) | beryl | MT6991 | 2 |
@@ -99,7 +99,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Xiaomi Pad 5 Pro Wi-Fi](/devices/models/elish) | elish | SM8250-AC | 4 |
 | [OnePlus 6](/devices/models/enchilada) | enchilada | SDM845 | 5 |
 | [Xiaomi Pad 5 Pro 5G](/devices/models/enuma) | enuma | SM8250, SM8250-AC | 3 |
-| [OnePlus Pad 2 Pro](/devices/models/erhai) | erhai | SM8750 | 5 |
+| [OnePlus Pad 2 Pro](/devices/models/erhai) | erhai | SM8750 | 6 |
 | [Rockchip RK3588 EVB10 V10](/devices/models/evb10) | evb10 | RK3588 | 1 |
 | [OnePlus 15T](/devices/models/fairlady) | fairlady | SM8850 | 1 |
 | [OnePlus 6T](/devices/models/fajita) | fajita | SDM845 | 2 |
@@ -242,7 +242,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Unisoc UMS512 / T610YP](/devices/models/t610yp) | t610yp | unisoc-ums512-sharkl5pro-t610yp | 1 |
 | [Lenovo Xiaoxin Pad 2022](/devices/models/tb128fu) | tb128fu | SM6225 | 2 |
 | [Lenovo Legion Y700 Gen 3 \(2025 / TB321FU / kirby\), SM8650P \(PineappleP v2\), Adreno 750v2 \(0x43051401\), 16GB RAM, 512GB UFS 4.0](/devices/models/tb321fu) | tb321fu | SM8650 | 6 |
-| [Lenovo Legion Tab Y700 Gen 4 \(TB322FC / elden, SM8750P\): clean-room macOS 27.3 bring-up](/devices/models/tb322fc) | tb322fc | SM8750P | 1 |
+| [Lenovo Legion Tab Y700 Gen 4 \(TB322FC / elden, SM8750P\): clean-room macOS 27.3 bring-up](/devices/models/tb322fc) | tb322fc | SM8750P | 2 |
 | [Lenovo Xiaoxin Pad 12.1 \(2025\), Lenovo TB365FC \(board cava\_prc\_consumer\_wifi\)](/devices/models/tb365fc) | tb365fc | MT6835 | 1 |
 | [Lenovo Xiaoxin Pad Pro 12.7 \(2023\) / TB371FC](/devices/models/tb371fc) | tb371fc | SM8250 | 1 |
 | [Lenovo TB375FC \(MT6897 / MT8792\)](/devices/models/tb375fc) | tb375fc | MT6897, mt6897 | 3 |

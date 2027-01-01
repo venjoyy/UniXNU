@@ -6,7 +6,7 @@
 
 Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video-mode LCD\) early macOS 27.3 \(26C5035r, arm64e, 16 KiB pages\) bring-up via Project Silicium multi-boot UEFI and UniXNU \(Boot 1 collaborative baseline\).
 
-源记录: [porting.toml](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/porting.toml), `002fe4a58d03ab26806b504dc136c2bfdb202a15`.
+源记录: [porting.toml](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/porting.toml), `e5f9a60f6d115d9f936d0d5494c0443564808709`.
 
 本页按设备记录自动生成。
 
@@ -63,7 +63,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#configuration-evidence}
 
-- `host`: [Built and audited Boot 1 kernel.macho \(147,816,448 B\) and kernel.macho.adt \(22,764 B\) with zero cross-board markers.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/tools/build_violin_boot1.sh)
+- `host`: [Built and audited Boot 1 kernel.macho \(147,816,448 B\) and kernel.macho.adt \(22,764 B\) with zero cross-board markers.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/tools/build_violin_boot1.sh)
   Command: <code>bash tools/build_violin_boot1.sh</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 固件与启动 {#firmware}
@@ -102,7 +102,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#firmware-evidence}
 
-- `host`: [Generated violin kernel.macho.adt \(22,764 B\) and verified unixnu.toml args &lt; 1000 B with initrd = Payloads/scratch-data.img.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/configs/unixnu.toml.example)
+- `host`: [Generated violin kernel.macho.adt \(22,764 B\) and verified unixnu.toml args &lt; 1000 B with initrd = Payloads/scratch-data.img.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/configs/unixnu.toml.example)
   Command: <code>python3 tools/build_violin_adt.py</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## CPU 与中断 {#cpu}
@@ -141,7 +141,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#cpu-evidence}
 
-- `host`: [Compiled 10-CPU violin DTS into kernel.macho.adt cleanly.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/dts/violin.dts)
+- `host`: [Compiled 10-CPU violin DTS into kernel.macho.adt cleanly.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/dts/violin.dts)
   Command: <code>python3 tools/build_violin_adt.py</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 内存与 DMA {#memory}
@@ -180,7 +180,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#memory-evidence}
 
-- `host`: [ADT generated with dynamic RAM sizing and 64 excluded/outside ranges.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/board.toml)
+- `host`: [ADT generated with dynamic RAM sizing and 64 excluded/outside ranges.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/board.toml)
   Command: <code>python3 tools/build_violin_adt.py</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 存储与根卷 {#storage}
@@ -219,7 +219,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#storage-evidence}
 
-- `host`: [Passed 26C5035r IOStorageFamily PAC vtable audit and built libViolinSourceStorage.a.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/tools/build_violin_source_storage.py)
+- `host`: [Passed 26C5035r IOStorageFamily PAC vtable audit and built libViolinSourceStorage.a.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/tools/build_violin_source_storage.py)
   Command: <code>python3 tools/build_violin_source_storage.py --tree $TREE</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 显示 {#display}
@@ -258,7 +258,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#display-evidence}
 
-- `host`: [Compiled ViolinDisplayPerf and verified VIOLIN\_DPU / VIOLIN\_BL markers in linked Boot 1 kernel.macho.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/drivers/ViolinDisplay/ViolinDisplayPerf.cpp)
+- `host`: [Compiled ViolinDisplayPerf and verified VIOLIN\_DPU / VIOLIN\_BL markers in linked Boot 1 kernel.macho.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/drivers/ViolinDisplay/ViolinDisplayPerf.cpp)
   Command: <code>python3 tools/build_violin_legacy_display.py --tree $TREE</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 输入 {#input}
@@ -295,7 +295,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#input-evidence}
 
-- `host`: [Passed 26C5035r IOHIDFamily PAC vtable audit for NativeHidInput and linked ViolinButtons.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/drivers/ViolinPower/NativeHidInput.cpp)
+- `host`: [Passed 26C5035r IOHIDFamily PAC vtable audit for NativeHidInput and linked ViolinButtons.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/drivers/ViolinPower/NativeHidInput.cpp)
   Command: <code>python3 tools/build_violin_legacy_display.py --tree $TREE</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## GPU {#gpu}
@@ -332,7 +332,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#gpu-evidence}
 
-- `host`: [Linked XringMaliCsf and verified GROUP\_RECOVERED symbol present in Boot 1 kernel.macho.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/drivers/XringMaliCsf/JinghuMaliCsf.cpp)
+- `host`: [Linked XringMaliCsf and verified GROUP\_RECOVERED symbol present in Boot 1 kernel.macho.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/drivers/XringMaliCsf/JinghuMaliCsf.cpp)
   Command: <code>bash tools/build_violin_boot1.sh</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 网络 {#network}
@@ -369,7 +369,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#network-evidence}
 
-- `host`: [Verified XRING\_MT6639 Wi-Fi/BT drivers linked cleanly into Boot 1 kernel.macho.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/drivers/JinghuWifi/JinghuWifiGlue.cpp)
+- `host`: [Verified XRING\_MT6639 Wi-Fi/BT drivers linked cleanly into Boot 1 kernel.macho.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/drivers/JinghuWifi/JinghuWifiGlue.cpp)
   Command: <code>bash tools/build_violin_boot1.sh</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 音频 {#audio}
@@ -442,7 +442,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#power-evidence}
 
-- `host`: [Passed 26C5035r AppleUSBXHCI PAC vtable audit and linked ViolinBattery + ViolinButtons.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/drivers/ViolinUsb/JinghuUsbXhci.cpp)
+- `host`: [Passed 26C5035r AppleUSBXHCI PAC vtable audit and linked ViolinBattery + ViolinButtons.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/drivers/ViolinUsb/JinghuUsbXhci.cpp)
   Command: <code>python3 tools/build_violin_legacy_display.py --tree $TREE</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 镜像组装 {#packaging}
@@ -479,7 +479,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#packaging-evidence}
 
-- `host`: [Completed full 6-step Boot 1 build, @0x8008 patch, arm64e POST seal, and binary audit.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/tools/build_violin_boot1.sh)
+- `host`: [Completed full 6-step Boot 1 build, @0x8008 patch, arm64e POST seal, and binary audit.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/tools/build_violin_boot1.sh)
   Command: <code>bash tools/build_violin_boot1.sh</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 ## 诊断 {#diagnostics}
@@ -516,7 +516,7 @@ Xiaomi Pad 7S Pro 12.5 \(violin / O81A / XRING O1 / Immortalis-G925 MC16 / Video
 
 ### 证据 {#diagnostics-evidence}
 
-- `host`: [Verified violin\_ramoops=1 and diag 90s auto-reboot boot entry in Boot 1 config.](https://github.com/ayyy7128/UniXNU-violin/blob/002fe4a58d03ab26806b504dc136c2bfdb202a15/patches/xnu/01-violin-ramoops-console-psci.patch)
+- `host`: [Verified violin\_ramoops=1 and diag 90s auto-reboot boot entry in Boot 1 config.](https://github.com/ayyy7128/UniXNU-violin/blob/e5f9a60f6d115d9f936d0d5494c0443564808709/patches/xnu/01-violin-ramoops-console-psci.patch)
   Command: <code>bash tools/build_violin_boot1.sh</code>. Revision: `6d9726670412b7c560d231e55202c4eb1aad7774`.
 
 </div>
