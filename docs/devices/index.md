@@ -230,7 +230,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Xiaomi MIX Flip](/devices/models/ruyi) | ruyi | SM8650 | 4 |
 | [Xiaomi Mi 6](/devices/models/sagit) | sagit | MSM8998 | 3 |
 | [OnePlus 11 5G CPH2451](/devices/models/salami) | salami | SM8550 | 1 |
-| [Xiaomi Pad 6S Pro](/devices/models/sheng) | sheng (community) | SM8550 | 63 |
+| [Xiaomi Pad 6S Pro](/devices/models/sheng) | sheng (community) | SM8550 | 64 |
 | [Xiaomi Pad 6S Pro \(macOS\)](/devices/models/sheng-macos) | sheng-macos | SM8550 | 1 |
 | [Xiaomi 14 Pro 23116PN5BC](/devices/models/shennong) | shennong | SM8650 | 4 |
 | [Xiaomi Mi 8 SE](/devices/models/sirius) | sirius | SDM710 | 4 |
@@ -262,7 +262,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [Unisoc devices](/devices/models/unisoc) | unisoc | Unisoc | 1 |
 | [Build configuration \(device unspecified\)](/devices/models/unixnu-build) | unixnu-build | build tree | 1 |
 | [Xiaomi Mi 11 M2011K2C: single-CPU platform bring-up](/devices/models/venus) | venus | SM8350 | 1 |
-| [Redmi K70](/devices/models/vermeer) | vermeer | SM8550 | 7 |
+| [Redmi K70](/devices/models/vermeer) | vermeer | SM8550 | 8 |
 | [Xiaomi 11T Pro \(vili, 2107113SG\), SM8350 / Snapdragon 888](/devices/models/vili) | vili | SM8350 | 1 |
 | [Xiaomi Redmi 5 Plus \(vince, Snapdragon 625, 8x Cortex-A53\)](/devices/models/vince) | vince | MSM8953 | 1 |
 | [Xiaomi Pad 7S Pro \(O81A, XRING O1\)](/devices/models/violin) | violin | XRING O1 | 2 |
@@ -273,6 +273,7 @@ For local builds and validation, see [Build and boot](/building), [porting steps
 | [OPPO Find X9](/devices/models/x9) | x9 | MT6993 | 1 |
 | [Xiaomi 15 Ultra native arm64e kernel bring-up](/devices/models/xuanyuan) | xuanyuan | SM8750 | 1 |
 | [Xiaomi Redmi Pad SE 11"](/devices/models/xun) | xun | SM6225 | 1 |
+| [Samsung Galaxy S20+ 5G \(SM-G9860, y2q\) / SM8250 UniXNU bring-up](/devices/models/y2q) | y2q | SM8250 | 1 |
 | [Lenovo Yoga Slim 7x \(Snapdragon X Elite X1E-78-100, Adreno X1-85\): native EL1 4 KiB macOS 27.3 bring-up via stock ARM64 UEFI](/devices/models/yoga-slim7x) | yoga-slim7x | X1E-78-100 | 1 |
 | [Xiaomi Pad 6 Max 14](/devices/models/yudi) | yudi | SM8475 | 1 |
 | [Redmi Pad format-2 qualification candidate; boot Mu and cust UniXNU must remain separate](/devices/models/yunluo) | yunluo | MT6789 | 1 |

@@ -230,7 +230,7 @@ fastboot flash boot_a boot-8gb.img
 | [小米 MIX Flip](/zh/devices/models/ruyi) | ruyi | SM8650 | 4 |
 | [小米 6](/zh/devices/models/sagit) | sagit | MSM8998 | 3 |
 | [OnePlus 11 5G CPH2451](/zh/devices/models/salami) | salami | SM8550 | 1 |
-| [小米平板 6S Pro](/zh/devices/models/sheng) | sheng（社区） | SM8550 | 63 |
+| [小米平板 6S Pro](/zh/devices/models/sheng) | sheng（社区） | SM8550 | 64 |
 | [小米平板 6S Pro（macOS）](/zh/devices/models/sheng-macos) | sheng-macos | SM8550 | 1 |
 | [Xiaomi 14 Pro 23116PN5BC](/zh/devices/models/shennong) | shennong | SM8650 | 4 |
 | [小米 8 SE](/zh/devices/models/sirius) | sirius | SDM710 | 4 |
@@ -262,7 +262,7 @@ fastboot flash boot_a boot-8gb.img
 | [Unisoc 设备](/zh/devices/models/unisoc) | unisoc | Unisoc | 1 |
 | [构建配置（设备未注明）](/zh/devices/models/unixnu-build) | unixnu-build | build tree | 1 |
 | [Xiaomi Mi 11 M2011K2C: single-CPU platform bring-up](/zh/devices/models/venus) | venus | SM8350 | 1 |
-| [Redmi K70](/zh/devices/models/vermeer) | vermeer | SM8550 | 7 |
+| [Redmi K70](/zh/devices/models/vermeer) | vermeer | SM8550 | 8 |
 | [Xiaomi 11T Pro \(vili, 2107113SG\), SM8350 / Snapdragon 888](/zh/devices/models/vili) | vili | SM8350 | 1 |
 | [Xiaomi Redmi 5 Plus \(vince, Snapdragon 625, 8x Cortex-A53\)](/zh/devices/models/vince) | vince | MSM8953 | 1 |
 | [Xiaomi Pad 7S Pro \(O81A, XRING O1\)](/zh/devices/models/violin) | violin | XRING O1 | 2 |
@@ -273,6 +273,7 @@ fastboot flash boot_a boot-8gb.img
 | [OPPO Find X9](/zh/devices/models/x9) | x9 | MT6993 | 1 |
 | [Xiaomi 15 Ultra native arm64e kernel bring-up](/zh/devices/models/xuanyuan) | xuanyuan | SM8750 | 1 |
 | [Xiaomi Redmi Pad SE 11"](/zh/devices/models/xun) | xun | SM6225 | 1 |
+| [Samsung Galaxy S20+ 5G \(SM-G9860, y2q\) / SM8250 UniXNU bring-up](/zh/devices/models/y2q) | y2q | SM8250 | 1 |
 | [Lenovo Yoga Slim 7x \(Snapdragon X Elite X1E-78-100, Adreno X1-85\): native EL1 4 KiB macOS 27.3 bring-up via stock ARM64 UEFI](/zh/devices/models/yoga-slim7x) | yoga-slim7x | X1E-78-100 | 1 |
 | [Xiaomi Pad 6 Max 14](/zh/devices/models/yudi) | yudi | SM8475 | 1 |
 | [Redmi Pad format-2 qualification candidate; boot Mu and cust UniXNU must remain separate](/zh/devices/models/yunluo) | yunluo | MT6789 | 1 |
